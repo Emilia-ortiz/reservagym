@@ -1,6 +1,3 @@
-¡Absolutamente! Entiendo que quieres la misma descripción completa y detallada, pero en un formato más fluido, utilizando negritas y estructura de listas en lugar de tablas.
-
-Aquí tienes el texto del README.md sin cuadros, manteniendo el énfasis en la Concurrencia.
 
 🥇 Sistema de Reserva de Gimnasio: Demostración de Concurrencia y Sincronización
 Este proyecto fue desarrollado como parte de la evaluación final, con el objetivo primordial de demostrar la implementación y solución de problemas de Concurrencia y Sincronización de Procesos en una arquitectura Cliente-Servidor (API REST + Frontend Web).
