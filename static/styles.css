@@ -1,0 +1,82 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+header {
+    background-color: #007bff;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+header h1 {
+    margin: 0;
+    font-size: 1.5em;
+}
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+#clases-list {
+    margin-top: 20px;
+}
+.clase-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+.clase-info h3 {
+    margin: 0 0 5px 0;
+    color: #007bff;
+}
+.cupo-bar {
+    width: 150px;
+    height: 10px;
+    background: #ccc;
+    border-radius: 5px;
+    margin-top: 5px;
+}
+.cupo-progress {
+    height: 100%;
+    background: #28a745; /* Verde por defecto */
+    border-radius: 5px;
+}
+.cupo-full .cupo-progress {
+    background: #dc3545; /* Rojo cuando está lleno */
+}
+.reserve-btn {
+    background-color: #ffc107;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.reserve-btn:disabled {
+    background-color: #dc3545;
+    cursor: not-allowed;
+}
+.monitor-box {
+    margin-top: 40px;
+    padding: 15px;
+    background-color: #f0f8ff;
+    border: 1px solid #cce5ff;
+    border-radius: 5px;
+    text-align: center;
+}
+.error {
+    color: #dc3545;
+    font-weight: bold;
+}

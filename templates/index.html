@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gimnasio - Reservas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Sistema de Reservas - Sincronización de Procesos</h1>
+        <button id="logout-btn" onclick="logout()" style="display:none;">Cerrar Sesión</button>
+    </header>
+
+    <div id="login-view" class="container">
+        <h2>Iniciar Sesión</h2>
+        <input type="text" id="username" placeholder="Usuario (ej: testuser1)">
+        <input type="password" id="password" placeholder="Contraseña (ej: password123)">
+        <button onclick="login()">Entrar</button>
+        <p id="login-message" class="error"></p>
+    </div>
+
+    <div id="clases-view" class="container" style="display:none;">
+        <h2>Clases Disponibles <span id="user-display"></span></h2>
+        <div id="clases-list">
+            <p>Cargando clases...</p>
+        </div>
+        
+        <div class="monitor-box">
+            <h3>Monitoreo de Reservas</h3>
+            <p>El sistema usa Locks para evitar sobre-reservas (Condición de Carrera).</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
