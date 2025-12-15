@@ -1,88 +1,94 @@
+# 🥇 Sistema de Reserva de Gimnasio: Concurrencia y Sincronización
 
-🥇 Sistema de Reserva de Gimnasio: Demostración de Concurrencia y Sincronización
-Este proyecto fue desarrollado como parte de la evaluación final, con el objetivo primordial de demostrar la implementación y solución de problemas de Concurrencia y Sincronización de Procesos en una arquitectura Cliente-Servidor (API REST + Frontend Web).
+Este proyecto fue desarrollado como parte de la evaluación final del curso, demostrando la implementación de técnicas avanzadas de **Concurrencia** y **Sincronización de Procesos** en una arquitectura Cliente-Servidor (API REST con Flask y Frontend Web).
 
-El sistema simula un entorno real de gestión de recursos limitados (cupos de clases), donde múltiples usuarios intentan realizar reservas simultáneamente, garantizando la consistencia de datos.
+El sistema simula la gestión de cupos limitados en clases de gimnasio, donde múltiples usuarios intentan realizar reservas simultáneamente, garantizando la **consistencia de datos**.
 
-🎯 Concepto Clave Demostrado: Exclusión Mutua (Locks)
-El corazón de este proyecto es la solución robusta al fenómeno de la Condición de Carrera (Race Condition), demostrando que el sistema puede manejar múltiples peticiones sin comprometer la integridad de los datos.
+---
 
-El Problema
-Cuando dos o más usuarios intentan reservar el último cupo disponible de una clase al mismo tiempo, los hilos del servidor pueden sobreponerse, registrando más reservas de las permitidas (ej., 6 reservas en una clase de 5 cupos).
+## 🎯 Concepto Clave: Exclusión Mutua (Locks)
 
-La Solución: Sincronización con threading.Lock
-Para resolver esto, se implementó la Exclusión Mutua en el Backend:
+El corazón de este proyecto es la solución robusta al fenómeno de la **Condición de Carrera** (*Race Condition*), demostrando que el sistema puede manejar peticiones simultáneas sin comprometer el límite de cupos.
 
-Locks Granulares: Se utiliza un Lock específico para cada Clase (por ID). Esto asegura que una reserva en la clase Spinning no bloquee las reservas en la clase Yoga, permitiendo alta concurrencia.
+### El Problema (Condición de Carrera)
 
-Zona Crítica: El código que verifica si hay cupo y registra la reserva se encapsula. Un hilo debe llamar a lock.acquire(), bloqueando el acceso a otros hilos.
+Si dos usuarios intentan reservar el último cupo de una clase al mismo tiempo, la falta de control podría llevar a que el sistema registre **sobre-reservas** (ej., 6 reservas en una clase de 5 cupos).
 
-Garantía: Solo después de que la transacción es completa (éxito o fallo), se llama a lock.release(), garantizando que el estado de los cupos sea leído y modificado por solo un usuario a la vez.
+### La Solución: Sincronización con `threading.Lock`
 
-🏗️ Arquitectura y Componentes Principales
-El sistema sigue una arquitectura de tres capas estricta para garantizar escalabilidad y demostración de conceptos.
+Para resolver esto, se implementó la **Exclusión Mutua** en el Backend:
 
-1. Backend (Servidor)
-El servidor maneja la lógica de negocio y el control de concurrencia:
+1.  **Locks Granulares:** Se utiliza un **Lock específico para cada Clase** (por ID), almacenado en el diccionario `CLASE_LOCKS`. Esto permite que las reservas en una clase no bloqueen las reservas en otra.
+2.  **Zona Crítica:** La sección del código en el endpoint `/reservar/<id>` donde se verifica el cupo y se registra la reserva está protegida por el Lock.
+3.  **Garantía:** Un hilo debe llamar a `lock.acquire()` antes de entrar, y `lock.release()` al finalizar. Esto asegura que la lectura y escritura del cupo sea realizada por **solo un hilo a la vez**. 
 
-Tecnología: Python 3 y Flask (API REST).
+---
 
-Lógica de Sincronización: Implementación del diccionario global CLASE_LOCKS para la gestión de Locks granulares.
+## 🏗️ Arquitectura y Stack Tecnológico
 
-Persistencia: Utiliza SQLite y SQLAlchemy para gestionar Usuarios, Clases (múltiples cupos) y Reservas.
+El proyecto está diseñado con una arquitectura de tres capas:
 
-Seguridad: Hashing de contraseñas (werkzeug.security) y gestión de sesiones.
+### 1. Backend (Servidor)
 
-2. Frontend (Cliente)
-La interfaz permite la interacción visual y la prueba manual de concurrencia:
+* **Tecnología:** Python 3 y **Flask** (API REST).
+* **Concurrencia:** Utiliza **`threading.Lock`** para la gestión de Locks granulares por ID de Clase.
+* **Persistencia:** SQLite y **SQLAlchemy** para gestionar Múltiples Clases (Spinning, Yoga, Functional), Usuarios y Reservas.
 
-Tecnología: HTML, CSS y JavaScript puro.
+### 2. Frontend (Cliente)
 
-Funcionalidad: Muestra una interfaz de Login y, posteriormente, el listado de múltiples clases (Spinning, Yoga, Functional) con sus cupos actuales y un botón para Reservar.
+* **Tecnología:** HTML, CSS y JavaScript puro.
+* **Funcionalidad:** Proporciona una interfaz visual para **Login** y la **Visualización de Cupos** en tiempo real, lo que permite la prueba visual del fenómeno de concurrencia.
 
-3. Prueba de Estrés
-Herramienta: Script de Python multi-hilo (test_concurrencia.py).
+---
 
-Función: Simula 10 usuarios simultáneos que atacan el mismo recurso limitado (clase de 5 cupos) para validar que el sistema arroje el resultado determinístico: 5 Reservas Exitosas y 5 Fallos.
+## ⚙️ Instalación y Uso
 
-⚙️ Instalación y Uso
-Requisitos: Python 3.x
+### Requisitos
 
-Clonar el Repositorio:
+* Python 3.x
+* PIP (Administrador de Paquetes de Python)
 
-Bash
+### Pasos
 
-git clone https://github.com/Emilia-ortiz/reservagym.git
-cd reservagym
-Instalar Dependencias:
+1.  **Clonar el Repositorio:**
+    ```bash
+    git clone [https://github.com/Emilia-ortiz/reservagym.git](https://github.com/Emilia-ortiz/reservagym.git)
+    cd reservagym
+    ```
+2.  **Instalar Dependencias:**
+    ```bash
+    pip install Flask Flask-SQLAlchemy werkzeug
+    ```
+3.  **Inicializar la Base de Datos (Crear Tablas y Clases):**
+    ```bash
+    flask init-db
+    ```
+4.  **Crear Usuarios de Prueba:**
+    Ejecuta el script `registro_setup.py` para registrar 10 usuarios de prueba (ej., `testuser1`/`password123`):
+    ```bash
+    python registro_setup.py
+    ```
+5.  **Iniciar el Servidor:**
+    ```bash
+    python app.py
+    ```
+6.  **Acceder y Probar:**
+    Abre tu navegador en la dirección `http://127.0.0.1:5000` e inicia sesión.
 
-Bash
+---
 
-pip install Flask Flask-SQLAlchemy werkzeug
-Inicializar la Base de Datos y Clases:
+## ✅ Prueba de Sincronización en Vivo
 
-Bash
+Para la presentación, se recomienda demostrar el funcionamiento del Lock:
 
-flask init-db
-Crear Usuarios de Prueba: Ejecuta el script registro_setup.py (debe estar incluido) para registrar 10 usuarios de prueba (testuser1, testuser2, etc., con password123).
+1.  Abre el sistema en dos ventanas de navegador (o modo incógnito) e inicia sesión con dos usuarios distintos.
+2.  Reserva cupos en una clase (ej. Spinning) hasta que queden **1 o 2 cupos disponibles**.
+3.  Haz clic en "Reservar" en ambos navegadores **simultáneamente**.
 
-Bash
+**Resultado Esperado:**
 
-python registro_setup.py
-Iniciar el Servidor:
+* Solo un usuario obtendrá **Éxito (201 Created)**.
+* El otro usuario recibirá el error **409 (Clase Llena)**.
 
-Bash
+Esta prueba confirma que el **Lock** evitó la sobre-reserva, validando el concepto de Exclusión Mutua implementado.
 
-python app.py
-Acceder y Probar: Abre http://127.0.0.1:5000 e inicia sesión para interactuar con la interfaz visual.
-
-✅ Prueba de Sincronización en Vivo
-Para la demostración final, se recomienda la Prueba Visual:
-
-Abrir la aplicación en dos navegadores (con dos usuarios logueados).
-
-Reservar cupos hasta dejar la clase con 1 cupo disponible.
-
-Hacer clic en "Reservar" en ambos navegadores simultáneamente.
-
-Resultado: El sistema garantiza que solo uno de los usuarios tendrá éxito (Status 201), y el otro recibirá el error 409 (Clase Llena), confirmando la eficacia de la Exclusión Mutua implementada.
