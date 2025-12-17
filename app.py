@@ -199,7 +199,7 @@ def init_db_command():
         clases_ejemplo = [
             Clase(nombre='Spinning', hora_inicio=time(8, 0, 0), cupo_maximo=5),  
             Clase(nombre='Functional', hora_inicio=time(9, 0, 0), cupo_maximo=10), 
-            Clase(nombre='Yoga', hora_inicio=time(10, 0, 0), cupo_maximo=8)      
+            Clase(nombre='Yoga', hora_inicio=time(10, 0, 0), cupo_maximo=2)      
         ]
         db.session.add_all(clases_ejemplo)
         db.session.commit()
